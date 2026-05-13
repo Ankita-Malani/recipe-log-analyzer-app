@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html ng-app="recipeApp">
+<head>
+    <title>Recipe App</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <script src="app.js"></script>
+</head>
+<body ng-controller="RecipeController" class="app-body">
+<div class="container">
+    <div class="top-bar">
+        <h2>Recipe Application</h2>
+        <div class="right-actions">
+            <button class="btn btn-primary" ng-click="loadRecipes()">Load All Recipes</button>
+            <button class="btn btn-success" ng-click="filterRecipes()">Search Recipes by Ingredients</button>
+        </div>
+    </div>
+    <div class="card-box">
+        <h5 class="section-title">Select Ingredients (Press & Hold ctrl to select multiple ingredients)</h5>
+        <select multiple
+                class="form-control ingredient-select"
+                ng-model="selectedIngredients"
+                ng-options="ingredient for ingredient in ingredients">
+        </select>
+    </div>
+    <div class="table-box">
+        <table class="table table-bordered table-hover">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Ingredients</th>
+                <th>Action</th>
+                <th>Thumbnail</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="recipe in recipes">
+                <td>{{recipe.title}}</td>
+                <td>{{recipe.ingredients.join(', ')}}</td>
+                <td>
+                    <button class="view-btn"
+                            ng-click="viewRecipe(recipe)">
+                        View Recipe
+                    </button>
+                </td>
+                <td>
+                    <img ng-src="{{selectedRecipe.thumbnail}}" class="thumb"/>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="detail-panel" ng-if="selectedRecipe">
+        <div class="detail-header">
+            <h4>{{selectedRecipe.title}}</h4>
+            <button class="close-btn" ng-click="closeRecipe()">Close</button>
+        </div>
+        <div class="detail-body">
+            <p><b>Ingredients:</b> {{selectedRecipe.ingredients.join(', ')}}</p>
+            <p><a ng-href="{{selectedRecipe.href}}" target="_blank">Click to View Full Recipe</a></p>
+            <img ng-src="{{recipe.thumbnail}}" class="thumb"/>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
